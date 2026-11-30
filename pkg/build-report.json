@@ -12,7 +12,7 @@
     ],
     "bindgen_cli_version": "0.2.129"
   },
-  "cargo_lock_sha256": "7a8d0aae8705e4e5c88c1a3aad704beae799ae8545ffed3c95f6299ecac4e40f",
+  "cargo_lock_sha256": "b18d104d27c6698ebf84f898a94c5fbc65fd6e8bb2e1e556aa395815a3ed445d",
   "models": [
     {
       "name": "ActivityClient",
@@ -186,8 +186,8 @@
     },
     {
       "name": "InsightArea",
-      "source_sha256": "5a66f669936f61980221c4721020a6fc2a1c7fe0dbca4b5867a3a26b9ff56934",
-      "package_sha256": "5a66f669936f61980221c4721020a6fc2a1c7fe0dbca4b5867a3a26b9ff56934"
+      "source_sha256": "18c44c5759d3716b8225a899c01705c76be4a8f4aa73a63d277df6b9c1d541ab",
+      "package_sha256": "18c44c5759d3716b8225a899c01705c76be4a8f4aa73a63d277df6b9c1d541ab"
     },
     {
       "name": "LexError",
@@ -643,10 +643,10 @@
       "sha256": "56ae0668a581f01eb3b8d4e2a33db4d83d27f9611268971b890e5d6a87dd4495"
     },
     "native/culprit_wasm_bg.wasm": {
-      "bytes": 5016629,
-      "gzip_bytes": 1514376,
-      "brotli_bytes": 1075057,
-      "sha256": "4fa348f893b231acbd29a0597e89bc957c9990740ceb0489cd7aa7da180e15ca"
+      "bytes": 5035476,
+      "gzip_bytes": 1518878,
+      "brotli_bytes": 1078446,
+      "sha256": "1b69e79cb6aa49b0af70d44f90dc672005470f7085a34d6734810d2ebbbaf60e"
     }
   },
   "native_or_database_work": false
