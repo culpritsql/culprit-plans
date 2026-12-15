@@ -1,6 +1,5 @@
 import initialize, * as native from "./native/culprit_wasm.js";
 import type { ActivityClient } from "./models/ActivityClient.js";
-import type { CompareContext } from "./models/CompareContext.js";
 import type { Deadlock } from "./models/Deadlock.js";
 import type { DefinitionPayload } from "./models/DefinitionPayload.js";
 import type { Engine } from "./models/Engine.js";
@@ -12,8 +11,6 @@ import type { ExtendedEventsBatch } from "./models/ExtendedEventsBatch.js";
 import type { ExtendedEventsFormat } from "./models/ExtendedEventsFormat.js";
 import type { ImportedEventDeadlock } from "./models/ImportedEventDeadlock.js";
 import type { ImportedEventLocation } from "./models/ImportedEventLocation.js";
-import type { MssqlExtendedEventKind } from "./models/MssqlExtendedEventKind.js";
-import type { MssqlExtendedEventObservation } from "./models/MssqlExtendedEventObservation.js";
 import type { NativeLogIssue } from "./models/NativeLogIssue.js";
 import type { NativeLogLimits } from "./models/NativeLogLimits.js";
 import type { NativeLogProblem } from "./models/NativeLogProblem.js";
@@ -21,9 +18,16 @@ import type { PayloadUnavailable } from "./models/PayloadUnavailable.js";
 import type { Plan } from "./models/Plan.js";
 import type { PlanDiff } from "./models/PlanDiff.js";
 
+import type { CapturedEditorQuery } from "./models/CapturedEditorQuery.js";
+import type { EditorPreview } from "./models/EditorPreview.js";
+import type { PreparedEditorSql } from "./models/PreparedEditorSql.js";
+import type { TablePreviewOptions } from "./models/TablePreviewOptions.js";
 export type {
   ActivityClient,
-  CompareContext,
+  TablePreviewOptions,
+  PreparedEditorSql,
+  EditorPreview,
+  CapturedEditorQuery,
   CoreError,
   Deadlock,
   DefinitionPayload,
@@ -35,8 +39,6 @@ export type {
   ExtendedEventsFormat,
   ImportedEventDeadlock,
   ImportedEventLocation,
-  MssqlExtendedEventKind,
-  MssqlExtendedEventObservation,
   NativeLogIssue,
   NativeLogLimits,
   NativeLogProblem,
@@ -44,6 +46,15 @@ export type {
   Plan,
   PlanDiff,
 };
+export type * from "./engines/index.js";
+export type { AnyNativePlan } from "./models/AnyNativePlan.js";
+export type { PlanChangedColumn } from "./models/PlanChangedColumn.js";
+export type { PlanIndexHint } from "./models/PlanIndexHint.js";
+export type { PlanNodeNames } from "./models/PlanNodeNames.js";
+export type { PlanRelationKind } from "./models/PlanRelationKind.js";
+export type { PlanRelationName } from "./models/PlanRelationName.js";
+export type { PlanRule } from "./models/PlanRule.js";
+export type { PortablePlan } from "./models/PortablePlan.js";
 
 /** Initialize the local module once before calling its synchronous pure operations. */
 export async function init(input?: Parameters<typeof initialize>[0]): Promise<void> {
@@ -70,20 +81,41 @@ function result<T>(encoded: string): T {
   return decoded.Ok;
 }
 
+/** Split using this engine's native defaults. The open hint never authorizes execution. */
+export function prepareEditorSql(engine: Engine, text: string, showWrites = false): PreparedEditorSql {
+  return result<PreparedEditorSql>(native.prepareEditorSqlJson(engine, text, showWrites));
+}
+
+/** Prepare workload text for editing without opening a connection or executing SQL. */
+export function prepareCapturedQuery(
+  engine: Engine,
+  text: string,
+  parameters?: string | null,
+  compiled?: string | null,
+): CapturedEditorQuery {
+  return result<CapturedEditorQuery>(
+    native.prepareCapturedQueryJson(engine, text, parameters ?? undefined, compiled ?? undefined),
+  );
+}
+
+/** Render a bounded preview and its effective row limit. Filters require a native workspace. */
+export function editorPreview(engine: Engine, options: TablePreviewOptions): EditorPreview | null {
+  return result<EditorPreview | null>(native.editorPreviewJson(engine, JSON.stringify(options)));
+}
+
 /** Parse only supplied text. An engine hint is checked by the existing strict native-format owner. */
 export function parsePlan(input: string, engine?: Engine): Plan {
   return result<Plan>(native.parsePlanJson(input, JSON.stringify(engine ?? null)));
 }
 
-/** Compare supplied originals. Optional statistics are explicit; no database is opened or discovered. */
+/** Compare two plans using only the facts recorded in those plans. */
 export function diffPlans(
   a: Plan,
   nameA: string,
   b: Plan,
   nameB: string,
-  context: CompareContext = { statistics: [], taken_at: null },
 ): PlanDiff {
-  return result<PlanDiff>(native.diffPlansJson(JSON.stringify(a), nameA, JSON.stringify(b), nameB, JSON.stringify(context)));
+  return result<PlanDiff>(native.diffPlansJson(JSON.stringify(a), nameA, JSON.stringify(b), nameB));
 }
 
 /** Parse native deadlock text into the existing Core observations; no source or clock is inferred. */
@@ -91,21 +123,9 @@ export function parseDeadlock(input: string): Deadlock[] {
   return result<Deadlock[]>(native.parseDeadlockJson(input));
 }
 
-const DEFAULT_EVENT_LIMITS: NativeLogLimits = {
-  input_bytes: 8 * 1024 * 1024,
-  record_bytes: 256 * 1024,
-  field_bytes: 64 * 1024,
-  records: 4096,
-};
-
-function resolveEventLimits(limits?: Partial<NativeLogLimits>): NativeLogLimits | null {
-  if (!limits) return null;
-  return { ...DEFAULT_EVENT_LIMITS, ...limits };
-}
-
 /** Decode a binary SQL Server Extended Events (.xel) buffer within explicit or default bounds. XML text is refused on this route. */
 export function parseXel(input: Uint8Array, limits?: Partial<NativeLogLimits>): ExtendedEventsBatch {
-  return result<ExtendedEventsBatch>(native.parseXelJson(input, JSON.stringify(resolveEventLimits(limits))));
+  return result<ExtendedEventsBatch>(native.parseXelJson(input, JSON.stringify(limits ?? null)));
 }
 
 /** Decode exported SQL Server Extended Events XML (`<events>`, `<RingBufferTarget>`, or `<event>`) within bounds. Binary .xel is refused. */
@@ -114,7 +134,7 @@ export function parseExtendedEventsXml(
   limits?: Partial<NativeLogLimits>,
 ): ExtendedEventsBatch {
   const bytes = typeof input === "string" ? new TextEncoder().encode(input) : input;
-  return result<ExtendedEventsBatch>(native.parseExtendedEventsXmlJson(bytes, JSON.stringify(resolveEventLimits(limits))));
+  return result<ExtendedEventsBatch>(native.parseExtendedEventsXmlJson(bytes, JSON.stringify(limits ?? null)));
 }
 
 /** Keep the existing Markdown/HTML/native redaction and file-naming policy. */

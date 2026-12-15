@@ -69,6 +69,7 @@ const exported = exportPlan(after, "checkout-query", "markdown", {
 | **PostgreSQL** | `EXPLAIN (FORMAT JSON)`, `EXPLAIN (ANALYZE, BUFFERS)` text | Server log deadlock excerpts |
 | **MySQL & MariaDB** | `EXPLAIN FORMAT=JSON`, `EXPLAIN ANALYZE` tree text | `SHOW ENGINE INNODB STATUS` |
 | **YugabyteDB** | `EXPLAIN (FORMAT JSON)` + DocDB RPC/storage metrics | PostgreSQL-compatible logs |
+| **ClickHouse** | `EXPLAIN PLAN json=1` and recorded operator graphs | Not applicable |
 | **SQLite** | `EXPLAIN QUERY PLAN` text | Not applicable |
 
 ---
@@ -78,12 +79,15 @@ const exported = exportPlan(after, "checkout-query", "markdown", {
 | Export | Signature | Description |
 | --- | --- | --- |
 | `init` | `init(input?): Promise<void>` | Instantiates the Wasm module once; subsequent calls reuse the live instance |
-| `parsePlan` | `parsePlan(input: string, engine?: Engine): Plan` | Auto-detects format or validates strictly against `"mssql" \| "postgres" \| "mysql" \| "yugabyte" \| "sqlite"` |
-| `diffPlans` | `diffPlans(a: Plan, nameA: string, b: Plan, nameB: string, context?: CompareContext): PlanDiff` | Computes structural operator changes, access-path flips, cardinality shifts, and speedup/cost verdicts |
+| `parsePlan` | `parsePlan(input: string, engine?: Engine): Plan` | Auto-detects format or validates strictly against `"mssql" \| "postgres" \| "mysql" \| "yugabyte" \| "clickhouse" \| "sqlite"` |
+| `diffPlans` | `diffPlans(a: Plan, nameA: string, b: Plan, nameB: string): PlanDiff` | Computes structural operator changes, access-path flips, cardinality shifts, and speedup/cost verdicts |
 | `parseDeadlock` | `parseDeadlock(input: string): Deadlock[]` | Extracts victim selection, participant sessions, held/waited locks, and original timestamps |
 | `parseXel` | `parseXel(input: Uint8Array, limits?: Partial<NativeLogLimits>): ExtendedEventsBatch` | Decodes binary SQL Server `.xel` captures (with SQL literal redaction and embedded deadlock graph extraction) |
 | `parseExtendedEventsXml` | `parseExtendedEventsXml(input: string \| Uint8Array, limits?: Partial<NativeLogLimits>): ExtendedEventsBatch` | Decodes exported `<events>`, `<RingBufferTarget>`, or `<event>` XML records |
 | `exportPlan` | `exportPlan(plan: Plan, title: string, format: ExportFormat, options: ExportOptions): ExportFile` | Exports `"markdown"`, `"html"`, or `"native"` with optional SQL literal redaction |
+| `prepareEditorSql` | `prepareEditorSql(engine: Engine, text: string, showWrites?: boolean): PreparedEditorSql` | Splits editor batches with the registered grammar. The open hint never authorizes execution. |
+| `prepareCapturedQuery` | `prepareCapturedQuery(engine: Engine, text: string, parameters?: string, compiled?: string): CapturedEditorQuery` | Prepares recorded workload text for review and counts remaining placeholders. |
+| `editorPreview` | `editorPreview(engine: Engine, options: TablePreviewOptions): EditorPreview \| null` | Quotes identifiers and bounds the row limit. Filters require a native workspace. |
 | `ParserError` | `class ParserError extends Error` | Structured refusal error (`error.error` carries `{ code, message, hint, detail }`) instead of Wasm traps |
 
 ### Redacted Exports

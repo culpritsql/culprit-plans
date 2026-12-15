@@ -1,7 +1,9 @@
 /* tslint:disable */
 /* eslint-disable */
 
-export function diffPlansJson(a_json: string, name_a: string, b_json: string, name_b: string, context_json: string): string;
+export function diffPlansJson(a_json: string, name_a: string, b_json: string, name_b: string): string;
+
+export function editorPreviewJson(engine: string, options_json: string): string;
 
 export function exportPlanJson(plan_json: string, title: string, format_json: string, options_json: string, exported_at: string): string;
 
@@ -14,7 +16,7 @@ export function parseDeadlockJson(input: string): string;
 export function parseExtendedEventsXmlJson(input: Uint8Array, limits_json: string): string;
 
 /**
- * The optional supplied engine selects the existing strict native parser; it is not source authority.
+ * The optional hint selects the strict native parser; it is not source authority.
  */
 export function parsePlanJson(input: string, engine_json: string): string;
 
@@ -24,16 +26,26 @@ export function parsePlanJson(input: string, engine_json: string): string;
  */
 export function parseXelJson(input: Uint8Array, limits_json: string): string;
 
+export function prepareCapturedQueryJson(engine: string, text: string, parameters?: string | null, compiled?: string | null): string;
+
+/**
+ * The offline viewer never executes SQL. The host's write preference affects only the editor affordance.
+ */
+export function prepareEditorSqlJson(engine: string, text: string, show_writes: boolean): string;
+
 export type InitInput = RequestInfo | URL | Response | BufferSource | WebAssembly.Module;
 
 export interface InitOutput {
     readonly memory: WebAssembly.Memory;
-    readonly diffPlansJson: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number, k: number) => void;
+    readonly diffPlansJson: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number) => void;
+    readonly editorPreviewJson: (a: number, b: number, c: number, d: number, e: number) => void;
     readonly exportPlanJson: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number, k: number) => void;
     readonly parseDeadlockJson: (a: number, b: number, c: number) => void;
     readonly parseExtendedEventsXmlJson: (a: number, b: number, c: number, d: number, e: number) => void;
     readonly parsePlanJson: (a: number, b: number, c: number, d: number, e: number) => void;
     readonly parseXelJson: (a: number, b: number, c: number, d: number, e: number) => void;
+    readonly prepareCapturedQueryJson: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number) => void;
+    readonly prepareEditorSqlJson: (a: number, b: number, c: number, d: number, e: number, f: number) => void;
     readonly __wbindgen_add_to_stack_pointer: (a: number) => number;
     readonly __wbindgen_export: (a: number, b: number) => number;
     readonly __wbindgen_export2: (a: number, b: number, c: number, d: number) => number;
