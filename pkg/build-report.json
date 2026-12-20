@@ -700,9 +700,9 @@
     },
     "native/culprit_wasm_bg.wasm": {
       "bytes": 3113310,
-      "gzip_bytes": 1067602,
-      "brotli_bytes": 774895,
-      "sha256": "fc7bc051775d2780ed5dfd6d53cc2c1eeaa06f7680add4033cc31823658b6b01"
+      "gzip_bytes": 1067600,
+      "brotli_bytes": 774629,
+      "sha256": "347372df48f1a2e95ad2d7480c2889c584d1c2ea067268974d78db9ee7b2cd9d"
     }
   },
   "native_or_database_work": false
