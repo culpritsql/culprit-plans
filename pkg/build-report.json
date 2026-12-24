@@ -13,12 +13,12 @@
     ],
     "bindgen_cli_version": "0.2.129"
   },
-  "cargo_lock_sha256": "3e1d029e805830fb4d1dbc4757e0be5f354e38a16db4015558fff3c4c5a5ea05",
+  "cargo_lock_sha256": "311d0d821c4ec507388872d4c9a625b14cc8a3d71977823f0a0d8e574ada9baa",
   "models": [
     {
       "name": "ActivityClient",
-      "source_sha256": "10f39fa8fbca174637dfb60ae9a2053803ea8f67399eb783d275875a9eb3d139",
-      "package_sha256": "10f39fa8fbca174637dfb60ae9a2053803ea8f67399eb783d275875a9eb3d139"
+      "source_sha256": "997d1bc8c028f93c12373739500fc30dff8f12eff155bad3e5f7abbeaab262b4",
+      "package_sha256": "0f423711084ee4d7364019530109c37b28f44372c4b757e4c8c53ee4f37f3b82"
     },
     {
       "name": "ActualSummary",
@@ -49,6 +49,11 @@
       "name": "ClickHousePlanFacts",
       "source_sha256": "13797e6c9d91a4296478946aeab7a457fcfd504d49dd7e9b00e5be0377cd25d6",
       "package_sha256": "2f1df5cc809064ec4f23df864f9f92bd59e2281a76243883d3e5a7ff6d978456"
+    },
+    {
+      "name": "ClientName",
+      "source_sha256": "478d3de7611309537d70949dbf4886d3eacb876a0e53f89b0f6a6c4b74469308",
+      "package_sha256": "478d3de7611309537d70949dbf4886d3eacb876a0e53f89b0f6a6c4b74469308"
     },
     {
       "name": "CollectionStop",
@@ -92,8 +97,8 @@
     },
     {
       "name": "DeadlockProcess",
-      "source_sha256": "8a42e1d16aa7eeceea0f17f76ee2950490bdb2cd72fd5718405a8a67e1befbe9",
-      "package_sha256": "8a42e1d16aa7eeceea0f17f76ee2950490bdb2cd72fd5718405a8a67e1befbe9"
+      "source_sha256": "3f4d422932c5365d8088cd6db6ee805e0dba05b8fa594ea49db89de24a93bc71",
+      "package_sha256": "2c5167fe3bd7cb0cde0b0e749b3de96c567e3c76df0c69b2e8a713da1280308b"
     },
     {
       "name": "DeadlockResource",
@@ -212,8 +217,8 @@
     },
     {
       "name": "MessageValue",
-      "source_sha256": "d560b2d486df98f19d090d65def086260331da051d755a9ab71130fe0c9c2689",
-      "package_sha256": "b4847f8e62fa7184ec78a9a97f1ee8606c276df3e7e82389434cdb0f861c8a40"
+      "source_sha256": "5f0081b558b1a68e7adee0436371b6286fe8694c1d528acffe2fc8bc41ba1aeb",
+      "package_sha256": "4d4fe01003ca6cc58162e4482188d30dfffaa82dd86e2f4774b4b2b2944d8585"
     },
     {
       "name": "Metric",
@@ -317,8 +322,8 @@
     },
     {
       "name": "OutboxProblem",
-      "source_sha256": "419165c1e0c4d1d932a220a3b1e5c5d5a53c1e469026993e5cd05763a34fdbab",
-      "package_sha256": "419165c1e0c4d1d932a220a3b1e5c5d5a53c1e469026993e5cd05763a34fdbab"
+      "source_sha256": "0353a7654608652ff415b6c5656677c2d996074a852db1d1cc473aa1e8ef8aed",
+      "package_sha256": "0353a7654608652ff415b6c5656677c2d996074a852db1d1cc473aa1e8ef8aed"
     },
     {
       "name": "PayloadUnavailable",
@@ -342,8 +347,8 @@
     },
     {
       "name": "PlanAutomaticIndex",
-      "source_sha256": "07c18dfcf85c96dd84812e652043e6d243165f227d826816a0dabb4532a62cd5",
-      "package_sha256": "07c18dfcf85c96dd84812e652043e6d243165f227d826816a0dabb4532a62cd5"
+      "source_sha256": "65c55c4623a549817edac62f866ba5e1b4ff225d06f7432a48597c64c09213aa",
+      "package_sha256": "65c55c4623a549817edac62f866ba5e1b4ff225d06f7432a48597c64c09213aa"
     },
     {
       "name": "PlanBitmapOperation",
@@ -377,8 +382,18 @@
     },
     {
       "name": "PlanDiff",
-      "source_sha256": "170630c85fa1134de717ce5da0656f66fcf9dc315efc1910beb8e17712e41c2c",
-      "package_sha256": "6b26c3e66b4cca52945c3fe2209a8f3a9c9537097ca4b8c4a7dc7c38641bcd61"
+      "source_sha256": "44450943ed3aacb5eb89fe6d1584fcba84be4ff98ab9cbe22e0327feea62e048",
+      "package_sha256": "41f97cbb0c000e0d0f6e4c5f613d688116b84c090a3e9ed0864d28c82296e40e"
+    },
+    {
+      "name": "PlanDiffOutcome",
+      "source_sha256": "aa99e202d36253158906a6d331adf384e13ff5e3ebec02b253e9e9edb900c547",
+      "package_sha256": "aa99e202d36253158906a6d331adf384e13ff5e3ebec02b253e9e9edb900c547"
+    },
+    {
+      "name": "PlanDiffVerdict",
+      "source_sha256": "0207ff12eb7a728101b99742b2d9c546f7482ab0edc5dd201ae8704670b67bac",
+      "package_sha256": "c056eb75942f69e28b4db014519b7dc403dbb499d1c088b9c0548e275d0ed66e"
     },
     {
       "name": "PlanExecutionMode",
@@ -667,8 +682,8 @@
     },
     {
       "name": "UtcInstant",
-      "source_sha256": "13d1eab48d29208af3252063a1cc787e8138594254ba499e31154d3ff89b283a",
-      "package_sha256": "13d1eab48d29208af3252063a1cc787e8138594254ba499e31154d3ff89b283a"
+      "source_sha256": "4db795e91b9662c5a7ce11e47071b1589e65ad3f8b77444da6d305ad2b5b7109",
+      "package_sha256": "4db795e91b9662c5a7ce11e47071b1589e65ad3f8b77444da6d305ad2b5b7109"
     },
     {
       "name": "WorkerSkew",
@@ -699,10 +714,10 @@
       "sha256": "48ed4d8f6329e9508c71d13d6e920f094dd8575b535712abd96d210e16bd9088"
     },
     "native/culprit_wasm_bg.wasm": {
-      "bytes": 3113312,
-      "gzip_bytes": 1067666,
-      "brotli_bytes": 775193,
-      "sha256": "4ff3aec41e1814d3550edad271e2e889e8a73a859c30b536ce71a0fc259a4a81"
+      "bytes": 3175506,
+      "gzip_bytes": 1080937,
+      "brotli_bytes": 781808,
+      "sha256": "9ec1a695a738a8f185b53657550e101c0fe83f14b79aa7f0abe0952c38a262b5"
     }
   },
   "native_or_database_work": false
