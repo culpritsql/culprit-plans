@@ -13,7 +13,7 @@
     ],
     "bindgen_cli_version": "0.2.129"
   },
-  "cargo_lock_sha256": "07bb7921e99ed280ae27e88f39c2eaaf248bd73e7ad657252086ddce9a2a5fcd",
+  "cargo_lock_sha256": "0e808f5274f42230e9b8b82b6b3fec85461253bd02b1bf88bb24abe59857a58f",
   "models": [
     {
       "name": "ActivityClient",
@@ -713,7 +713,7 @@
     "family.postgres-ysql": "c1d8eea912b2baf17f264cde6fd792f47398a91dd22e878d89714f99d09fa4ac",
     "feature.plans": "f17c4e1b107d75fcee35ebd157d53f200fcf11e6415b52c84e6ed419d6c7e216",
     "feature.shared-presentation": "f7fbe29f055cc3c538a9eea8f8fbf236dce5760c92e7457ada1a20d421bc85a8",
-    "model": "c2aa88554f60aa3fd1a8fa8e2c82335af6eaff238b66cae0a86f68d27abd83be"
+    "model": "1ebaf7d84230cd6db29095fda61972ea0c1622086c2079aab82f50eb6b450665"
   },
   "compression": {
     "gzip_level": 9,
@@ -733,10 +733,10 @@
       "sha256": "48ed4d8f6329e9508c71d13d6e920f094dd8575b535712abd96d210e16bd9088"
     },
     "native/culprit_wasm_bg.wasm": {
-      "bytes": 2762686,
-      "gzip_bytes": 915978,
-      "brotli_bytes": 692093,
-      "sha256": "9f0367f362c75bba8f4fd2c2848cc8a0401111c0ee69c632b945e63981cb41eb"
+      "bytes": 2762972,
+      "gzip_bytes": 915979,
+      "brotli_bytes": 692181,
+      "sha256": "4b97e64d5ca01e107ed0b66dc475ed0a749e4e5f4c26a82682bacbd4e91d7d13"
     }
   },
   "native_or_database_work": false
