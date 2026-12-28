@@ -13,7 +13,7 @@
     ],
     "bindgen_cli_version": "0.2.131"
   },
-  "cargo_lock_sha256": "91edf20f7a2e40568b1078abdba246b571a36d964b2b6d04ca945d9fd49a6e3f",
+  "cargo_lock_sha256": "f6a212ec248ff697f234b0ddba92aad3d60b04771658d317d05ee56407d981d8",
   "models": [
     {
       "name": "ActivityClient",
@@ -597,8 +597,8 @@
     },
     {
       "name": "PlanView",
-      "source_sha256": "b9f23601035cbbabf75854736ae962f233c4245bdc1b8f2da1ef88fc623191a4",
-      "package_sha256": "1b767ddcb5823846bdcd17bf7703577fbaf3a9117deee2881da5fd469267037e"
+      "source_sha256": "fbdcd94963dbca79454125eed52ca544642a46c87675b99c2363475ac9045711",
+      "package_sha256": "b4caf8768382c237a63b074e8796be334ed442f0501d83093166f75ff11c4ce7"
     },
     {
       "name": "PlanWarning",
@@ -713,7 +713,7 @@
     "family.postgres-ysql": "c1d8eea912b2baf17f264cde6fd792f47398a91dd22e878d89714f99d09fa4ac",
     "feature.plans": "f17c4e1b107d75fcee35ebd157d53f200fcf11e6415b52c84e6ed419d6c7e216",
     "feature.shared-presentation": "f7fbe29f055cc3c538a9eea8f8fbf236dce5760c92e7457ada1a20d421bc85a8",
-    "model": "1ebaf7d84230cd6db29095fda61972ea0c1622086c2079aab82f50eb6b450665"
+    "model": "5be03e45aa0c58accc3d222d68133869ceda9ccf20989d08f49c10668ac5ac8d"
   },
   "compression": {
     "gzip_level": 9,
@@ -733,10 +733,10 @@
       "sha256": "158815fa20b0727ffcaebd91cda8a2c6c0897470800b42576864ad80d48cb801"
     },
     "native/culprit_wasm_bg.wasm": {
-      "bytes": 2772053,
-      "gzip_bytes": 919765,
-      "brotli_bytes": 695042,
-      "sha256": "b2e1d1bb1f8571b39e05717425756c9155b9abf51e0eea533a327dd8453f36db"
+      "bytes": 2780386,
+      "gzip_bytes": 921942,
+      "brotli_bytes": 696717,
+      "sha256": "edd95a9f26faf9f83b5bbad3d609935a3d295b77ff87d2ec10fe2fcacf727189"
     }
   },
   "native_or_database_work": false
