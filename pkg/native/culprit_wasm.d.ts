@@ -13,7 +13,7 @@ export function parseDeadlockJson(input: string): string;
  * Decode exported SQL Server Extended Events XML (`<events>`, `<RingBufferTarget>`, or `<event>`) within bounds.
  * Binary .xel files are refused on this route.
  */
-export function parseExtendedEventsXmlJson(input: Uint8Array, limits_json: string): string;
+export function parseExtendedEventsXmlJson(input: Uint8Array | number[], limits_json: string): string;
 
 /**
  * The optional hint selects the strict native parser; it is not source authority.
@@ -24,7 +24,7 @@ export function parsePlanJson(input: string, engine_json: string): string;
  * Decode a binary SQL Server Extended Events (.xel) buffer within explicit or default bounds.
  * XML text is refused on this route so binary session-clock framing stays distinct from XML exports.
  */
-export function parseXelJson(input: Uint8Array, limits_json: string): string;
+export function parseXelJson(input: Uint8Array | number[], limits_json: string): string;
 
 export function prepareCapturedQueryJson(engine: string, text: string, parameters?: string | null, compiled?: string | null): string;
 
@@ -46,10 +46,13 @@ export interface InitOutput {
     readonly parseXelJson: (a: number, b: number, c: number, d: number, e: number) => void;
     readonly prepareCapturedQueryJson: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number) => void;
     readonly prepareEditorSqlJson: (a: number, b: number, c: number, d: number, e: number, f: number) => void;
+    readonly __wbindgen_externrefs: WebAssembly.Table;
     readonly __wbindgen_add_to_stack_pointer: (a: number) => number;
     readonly __wbindgen_export: (a: number, b: number) => number;
     readonly __wbindgen_export2: (a: number, b: number, c: number, d: number) => number;
     readonly __wbindgen_export3: (a: number, b: number, c: number) => void;
+    readonly __wbindgen_export4: (a: number) => void;
+    readonly __wbindgen_start: () => void;
 }
 
 export type SyncInitInput = BufferSource | WebAssembly.Module;
