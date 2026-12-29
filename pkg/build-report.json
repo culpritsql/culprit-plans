@@ -13,7 +13,7 @@
     ],
     "bindgen_cli_version": "0.2.131"
   },
-  "cargo_lock_sha256": "f6a212ec248ff697f234b0ddba92aad3d60b04771658d317d05ee56407d981d8",
+  "cargo_lock_sha256": "0699fbffd118aa22bf6f2be69189c43a603670570efdeceb92f1ee06e3a540e9",
   "models": [
     {
       "name": "ActivityClient",
@@ -733,10 +733,10 @@
       "sha256": "158815fa20b0727ffcaebd91cda8a2c6c0897470800b42576864ad80d48cb801"
     },
     "native/culprit_wasm_bg.wasm": {
-      "bytes": 2780386,
-      "gzip_bytes": 921942,
-      "brotli_bytes": 696717,
-      "sha256": "edd95a9f26faf9f83b5bbad3d609935a3d295b77ff87d2ec10fe2fcacf727189"
+      "bytes": 2780870,
+      "gzip_bytes": 922884,
+      "brotli_bytes": 696824,
+      "sha256": "300075679e2e08b620c3ff1b2df44a6ee6de69433b469c99617da4302719fe81"
     }
   },
   "native_or_database_work": false
