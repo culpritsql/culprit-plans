@@ -13,7 +13,7 @@
     ],
     "bindgen_cli_version": "0.2.131"
   },
-  "cargo_lock_sha256": "5eba13478e4a74ec0e7e51b629185ed80891bc9e16a34554bbd4f40b6961fe22",
+  "cargo_lock_sha256": "618891618cebcf661b90ddb89d645b48931ea524bf5d1c8841af4bdd07f1145f",
   "models": [
     {
       "name": "ActivityClient",
@@ -706,14 +706,14 @@
     "metadata": "e0658e687f686bf375b393326f509a4be52c12063f8b0d3d603668af3f7c53f8",
     "engine.clickhouse.portable": "bc7f2773ab300b17cbe3cefc21ff6beb69aa5449c98f59b0f5c64aa0697482ad",
     "engine.mssql.portable": "af2077dd89569ab1dda17c67b3fa267990776a266f9890dd17088b612b1cf68f",
-    "engine.mysql.portable": "f17e56c93ecc99b5e2c5ae820dc1e2dd1d6fa0f48313ee2924b497bab1cd5068",
+    "engine.mysql.portable": "1d6f3749b5e59d69ea1c3c5b1b3873212c42e1ae74d3224e601b9e155ac07412",
     "engine.postgres.portable": "a6b0ce5726509857648a65500996a957cecd1781e1c46b60e1693ce93b2152a0",
     "engine.sqlite.portable": "b620e15a34d861320308253962be9b7b9796dbcd71882823f68db2dfc230c358",
     "engine.yugabyte.portable": "6a67a183708781cea7e657964701b98119bc673c5daa5690ac49755908726911",
     "family.postgres-ysql": "1c04a7fa1c2382062c9e1b9190fda050584187abb5d85e6a54800f738d829ca6",
     "feature.plans": "e5c041a5a8c169ed352d48da5dbb5ff63c21c661b0b5421243fa81edc085d001",
     "feature.shared-presentation": "f7fbe29f055cc3c538a9eea8f8fbf236dce5760c92e7457ada1a20d421bc85a8",
-    "model": "e7c6781266ab54188644a449da96e0d7b8701716e2278f022c911ff19eeb9c26"
+    "model": "5ef3f85e8209b13ae493ce326cb6c047564992d358369a43d83e4a11b79aa1b9"
   },
   "compression": {
     "gzip_level": 9,
@@ -733,10 +733,10 @@
       "sha256": "158815fa20b0727ffcaebd91cda8a2c6c0897470800b42576864ad80d48cb801"
     },
     "native/culprit_wasm_bg.wasm": {
-      "bytes": 2831757,
-      "gzip_bytes": 934840,
-      "brotli_bytes": 705091,
-      "sha256": "d8f10ea412923544b125d7308208e1b15468fda1e46389a04d63f9c217da9ec6"
+      "bytes": 2832099,
+      "gzip_bytes": 935059,
+      "brotli_bytes": 705177,
+      "sha256": "be838fd1c3f39a27d62081d67a26403b189cc9509d2954abcdeddb8735a6050b"
     }
   },
   "native_or_database_work": false
