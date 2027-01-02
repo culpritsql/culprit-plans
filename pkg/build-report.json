@@ -713,7 +713,7 @@
     "family.postgres-ysql": "1c04a7fa1c2382062c9e1b9190fda050584187abb5d85e6a54800f738d829ca6",
     "feature.plans": "e5c041a5a8c169ed352d48da5dbb5ff63c21c661b0b5421243fa81edc085d001",
     "feature.shared-presentation": "f7fbe29f055cc3c538a9eea8f8fbf236dce5760c92e7457ada1a20d421bc85a8",
-    "model": "5ef3f85e8209b13ae493ce326cb6c047564992d358369a43d83e4a11b79aa1b9"
+    "model": "89c9bef089dcec7f461d201e2c70f2456c537abd2f7d8d6b3e8d8135a86aa077"
   },
   "compression": {
     "gzip_level": 9,
@@ -733,10 +733,10 @@
       "sha256": "158815fa20b0727ffcaebd91cda8a2c6c0897470800b42576864ad80d48cb801"
     },
     "native/culprit_wasm_bg.wasm": {
-      "bytes": 2832099,
-      "gzip_bytes": 935059,
-      "brotli_bytes": 705177,
-      "sha256": "be838fd1c3f39a27d62081d67a26403b189cc9509d2954abcdeddb8735a6050b"
+      "bytes": 2832137,
+      "gzip_bytes": 935080,
+      "brotli_bytes": 705487,
+      "sha256": "44c844eefd6f2f745ac6bfc5d20ab0ae7d8440052b55a811aeb7d48bc68d5f50"
     }
   },
   "native_or_database_work": false
