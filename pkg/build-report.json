@@ -13,7 +13,7 @@
     ],
     "bindgen_cli_version": "0.2.131"
   },
-  "cargo_lock_sha256": "618891618cebcf661b90ddb89d645b48931ea524bf5d1c8841af4bdd07f1145f",
+  "cargo_lock_sha256": "60d43a72fd209fc8639c8d76429b20f5c3c3990911f85a5e32c4e037cafb1af4",
   "models": [
     {
       "name": "ActivityClient",
