@@ -733,10 +733,10 @@
       "sha256": "158815fa20b0727ffcaebd91cda8a2c6c0897470800b42576864ad80d48cb801"
     },
     "native/culprit_wasm_bg.wasm": {
-      "bytes": 2832137,
-      "gzip_bytes": 935080,
-      "brotli_bytes": 705487,
-      "sha256": "44c844eefd6f2f745ac6bfc5d20ab0ae7d8440052b55a811aeb7d48bc68d5f50"
+      "bytes": 2832107,
+      "gzip_bytes": 935123,
+      "brotli_bytes": 705482,
+      "sha256": "bcca9881a251e0e7c1cf6e2f826c37883d10cb8e2cd625f223da6708743b4659"
     }
   },
   "native_or_database_work": false
